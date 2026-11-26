@@ -1,0 +1,50 @@
+1.) .\gradlew.bat test --tests "com.example.boardgamebuddy.SpringAiBoardGameServiceWireMockTests"
+
+    In this step, I'm testing the Spring AI service without calling a real AI provider. 
+    WireMock intercepts the OpenAI API request and returns a predefined response containing Paris. 
+    The test then verifies that the service returns exactly that answer. 
+    This demonstrates how we can write predictable,
+    repeatable tests for AI applications without depending on an external language model.
+
+2.) 1.) Chapter 2: Introduces the fundamentals of building AI-powered applications with Spring AI, 
+        including model integration and the ChatClient API.
+
+
+    2.) .\gradlew.bat bootRun
+
+3.) 1.) Chapter 3: Explores prompt engineering, 
+        structured responses, and how to guide AI models to produce useful, 
+        consistent outputs.
+
+    2.) $body = @{
+        question = "Why do leaves change color in autumn?"
+            
+            } | ConvertTo-Json
+
+        $response1 = Invoke-RestMethod `
+            -Uri "http://localhost:8081/ask" `
+            -Method Post `
+            -ContentType "application/json" `
+            -Body $body
+
+        Write-Host "`n========== FIRST ANSWER =========="
+            $response1.answer
+
+    3.) $response2 = Invoke-RestMethod `
+            -Uri "http://localhost:8081/ask" `
+            -Method Post `
+            -ContentType "application/json" `
+            -Body $body
+
+        Write-Host "`n========== SECOND ANSWER =========="
+            $response2.answer
+
+4.) 1.) Chapter 4: Covers advanced Spring AI capabilities,
+        including embedding models, vector databases, 
+        and retrieval-augmented generation (RAG).
+
+    2.) $env:SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL = "qwen2.5:3b"
+
+    3.) Write-Host $env:SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL
+
+    4.) .\gradlew.bat bootRun

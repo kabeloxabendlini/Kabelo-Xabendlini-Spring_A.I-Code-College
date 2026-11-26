@@ -1,0 +1,299 @@
+{
+  "facts": [
+    {
+      "game": "Catan",
+      "topic": "winning objective",
+      "matchTerms": [
+        "objective of the board game",
+        "objective of Catan",
+        "how do you win Catan",
+        "winning Catan",
+        "reach 10 victory points",
+        "first player to reach 10",
+        "how many victory points to win"
+      ],
+      "verifiedAnswer": "In the standard Catan base game, the first player to reach 10 victory points on their own turn wins the game."
+    },
+    {
+      "game": "Catan",
+      "topic": "resources",
+      "matchTerms": [
+        "what resources",
+        "resources do players collect",
+        "collect resources",
+        "resource cards",
+        "five resources in Catan"
+      ],
+      "verifiedAnswer": "Catan has five resources: brick, lumber (wood), wool (sheep), grain (wheat), and ore. Players collect resources when the number rolled on the dice matches a number on a terrain hex adjacent to one of their settlements or cities. Settlements receive one resource card and cities receive two."
+    },
+    {
+      "game": "Catan",
+      "topic": "rolling a seven",
+      "matchTerms": [
+        "what happens when a player rolls a 7",
+        "what happens after rolling a 7",
+        "what happens when you roll a seven",
+        "rolling a 7",
+        "rolls a 7",
+        "roll a 7",
+        "roll a seven"
+      ],
+      "verifiedAnswer": "When a player rolls a 7 in Catan, no one receives resources from that dice roll. Every player holding more than 7 resource cards must discard half of them, rounded down. The player who rolled the 7 must move the robber to a different terrain hex and steal one random resource card from an opponent with a settlement or city adjacent to the robber's new location. The robber blocks resource production from the hex it occupies."
+    },
+    {
+      "game": "Catan",
+      "topic": "the robber",
+      "matchTerms": [
+        "what is the robber",
+        "what does the robber do",
+        "purpose of the robber",
+        "what is the purpose of the robber",
+        "robber in Catan",
+        "how does the robber work",
+        "what happens when the robber is moved"
+      ],
+      "verifiedAnswer": "The robber is a game piece in Catan that blocks resource production from the terrain hex it occupies. When a player moves the robber to another terrain hex, they may steal one random resource card from an opponent who has a settlement or city adjacent to that hex. The robber is moved when a player rolls a 7 or plays a Knight development card."
+    },
+    {
+      "game": "Catan",
+      "topic": "building roads",
+      "matchTerms": [
+        "how do you build roads",
+        "how to build a road",
+        "road building cost",
+        "cost of building a road",
+        "what resources are needed for a road",
+        "what does a road cost",
+        "building roads in Catan"
+      ],
+      "verifiedAnswer": "In Catan, building one road costs 1 brick and 1 lumber (wood). A new road must connect to one of your own roads, settlements, or cities. You may build as many roads as you can afford during your build phase, subject to the available road pieces."
+    },
+    {
+      "game": "Catan",
+      "topic": "building settlements",
+      "matchTerms": [
+        "how do you build settlements",
+        "how to build a settlement",
+        "settlement building cost",
+        "cost of building a settlement",
+        "what resources are needed for a settlement",
+        "what does a settlement cost",
+        "building settlements in Catan"
+      ],
+      "verifiedAnswer": "In Catan, building one settlement costs 1 brick, 1 lumber (wood), 1 wool (sheep), and 1 grain (wheat). After the initial setup, a settlement must connect to at least one of your own roads. It must also follow the distance rule: none of the three adjacent intersections may contain another settlement or city. Each settlement is worth 1 victory point."
+    },
+    {
+      "game": "Catan",
+      "topic": "building cities",
+      "matchTerms": [
+        "how do you build cities",
+        "how to build a city",
+        "city building cost",
+        "cost of building a city",
+        "what resources are needed for a city",
+        "what does a city cost",
+        "upgrading a settlement to a city",
+        "building cities in Catan"
+      ],
+      "verifiedAnswer": "In Catan, upgrading a settlement to a city costs 2 grain (wheat) and 3 ore. You must replace one of your existing settlements with a city; you cannot build a city directly on an empty intersection. A city is worth 2 victory points and produces twice as many resources as a settlement when adjacent terrain produces resources."
+    },
+    {
+      "game": "Catan",
+      "topic": "development cards",
+      "matchTerms": [
+        "what are development cards",
+        "what does a development card do",
+        "types of development cards",
+        "different development cards",
+        "development cards in Catan",
+        "how do development cards work"
+      ],
+      "verifiedAnswer": "Catan has three types of development cards: Knight cards, Progress cards, and Victory Point cards. Knight cards move the robber and can help a player earn the Largest Army award. Progress cards provide special effects, such as building roads, taking resources, or collecting a resource type from opponents. Victory Point cards are worth 1 victory point each. You may normally play only one development card per turn, and you cannot play a development card on the same turn you bought it. Victory Point cards are an exception: they may be revealed during your turn when they give you enough points to win."
+    },
+    {
+      "game": "Catan",
+      "topic": "knight cards",
+      "matchTerms": [
+        "what does a knight card do",
+        "how does a knight card work",
+        "playing a knight card",
+        "knight development card",
+        "knight cards in Catan"
+      ],
+      "verifiedAnswer": "When you play a Knight development card in Catan, you must move the robber to a different terrain hex and may steal one random resource card from an opponent with a settlement or city adjacent to that hex. Played Knight cards count toward earning the Largest Army award. Playing a Knight card does not cause every player with more than 7 resource cards to discard; that discard rule applies when a 7 is rolled."
+    },
+    {
+      "game": "Catan",
+      "topic": "longest road",
+      "matchTerms": [
+        "what is the longest road",
+        "how do you get longest road",
+        "how to earn longest road",
+        "longest road award",
+        "longest road card",
+        "how many points is longest road worth",
+        "how many victory points does longest road give",
+        "requirements for longest road"
+      ],
+      "verifiedAnswer": "In Catan, the Longest Road award goes to the player with the longest continuous road of at least 5 road pieces. The road must connect two intersections and cannot be interrupted by another player's settlement or city. The Longest Road award is worth 2 victory points. Another player must build a longer qualifying road to take the award."
+    },
+    {
+      "game": "Catan",
+      "topic": "largest army",
+      "matchTerms": [
+        "what is the largest army",
+        "how do you get largest army",
+        "how to earn largest army",
+        "largest army award",
+        "largest army card",
+        "how many points is largest army worth",
+        "how many victory points does largest army give",
+        "requirements for largest army"
+      ],
+      "verifiedAnswer": "In Catan, the Largest Army award goes to the first player who has played at least 3 Knight development cards. The award is worth 2 victory points. Another player takes the award if they play more Knight cards than the current holder. Unplayed Knight cards do not count."
+    },
+    {
+      "game": "Catan",
+      "topic": "trading with the bank",
+      "matchTerms": [
+        "how do you trade with the bank",
+        "how do you trade resources with the bank",
+        "trade resources with the bank",
+        "bank trading rules",
+        "trading resources with the bank",
+        "four to one trade",
+        "4 to 1 trade",
+        "4 1 trade"
+      ],
+      "verifiedAnswer": "In Catan, you may trade 4 resource cards of the same type with the bank to receive 1 resource card of a different type. This standard 4:1 trade is always available, even if you do not have a settlement on a harbor."
+    },
+    {
+      "game": "Catan",
+      "topic": "harbor trading",
+      "matchTerms": [
+        "how do harbors work",
+        "how does harbor trading work",
+        "trading at a harbor",
+        "harbor trade ratios",
+        "two to one harbor",
+        "three to one harbor",
+        "2 to 1 trade",
+        "3 to 1 trade"
+      ],
+      "verifiedAnswer": "In Catan, a player with a settlement or city on a harbor may trade with the bank at a better rate. A generic harbor allows a 3:1 trade: 3 resource cards of the same type for 1 different resource. A specialized harbor allows a 2:1 trade using the specific resource shown on that harbor. The normal 4:1 bank trade is always available."
+    },
+    {
+      "game": "Catan",
+      "topic": "trading with players",
+      "matchTerms": [
+        "how do you trade with other players",
+        "trading with other players",
+        "player to player trading",
+        "trade resources with opponents",
+        "how does player trading work"
+      ],
+      "verifiedAnswer": "In Catan, during your trade phase you may trade resource cards with other players. You may offer or negotiate exchanges, but the other players are not required to accept your offers. You cannot trade development cards, and you cannot trade resource cards with the bank as part of a player-to-player exchange."
+    },
+    {
+      "game": "Catan",
+      "topic": "player turn sequence",
+      "matchTerms": [
+        "what happens during a turn",
+        "what is the turn sequence",
+        "order of play",
+        "what do you do on your turn",
+        "steps in a turn",
+        "phases of a turn",
+        "how does a turn work"
+      ],
+      "verifiedAnswer": "In the standard Catan base game, a turn has two phases: the Production phase and the Action phase. During the Production phase, you may play a development card before rolling the dice, then roll both dice and collect resources from matching terrain hexes. If a 7 is rolled, resolve the robber rules instead. During the Action phase, you may trade with other players or the supply, build roads and settlements, upgrade settlements to cities, and buy development cards. You may perform these actions as often as you like and in any order, provided you have the required resources. When your turn is finished, pass the dice to the player on your left."
+    },
+    {
+      "game": "Catan",
+      "topic": "resource production",
+      "matchTerms": [
+        "how does resource production work",
+        "how are resources produced",
+        "how do players collect resources",
+        "when do settlements produce resources",
+        "how many resources does a settlement produce",
+        "how many resources does a city produce",
+        "what happens when the dice match a hex"
+      ],
+      "verifiedAnswer": "In Catan, after the dice are rolled, every terrain hex with a number matching the dice total produces its resource, unless the robber is occupying that hex. Each settlement bordering a producing hex receives 1 resource card of that hex's type. Each city bordering a producing hex receives 2 resource cards. If multiple settlements or cities belonging to the same player border the same producing hex, the player receives resources for each building. If the supply does not contain enough cards of a resource type for all affected players, no player receives that resource. If only one player is affected, that player receives as many cards as remain."
+    },
+    {
+      "game": "Catan",
+      "topic": "buying development cards",
+      "matchTerms": [
+        "how do you buy development cards",
+        "how much does a development card cost",
+        "development card cost",
+        "resources needed to buy a development card",
+        "buying development cards",
+        "what do you get when you buy a development card",
+        "how many development cards can you buy"
+      ],
+      "verifiedAnswer": "In Catan, buying one development card costs 1 wool (sheep), 1 grain (wheat), and 1 ore. When you buy a development card, draw the top card from the development card deck and keep it hidden from the other players. You may buy as many development cards as you can afford during your turn, provided cards remain in the supply. You cannot play a development card during the same turn you bought it."
+    },
+    {
+      "game": "Catan",
+      "topic": "victory points",
+      "matchTerms": [
+        "how do you earn victory points",
+        "ways to earn victory points",
+        "what gives victory points",
+        "how many points is a settlement worth",
+        "how many points is a city worth",
+        "how many points are development cards worth",
+        "victory point values",
+        "what are the victory points in Catan"
+      ],
+      "verifiedAnswer": "In the standard Catan base game, each settlement is worth 1 victory point and each city is worth 2 victory points. The Longest Road award is worth 2 victory points, and the Largest Army award is worth 2 victory points. Each Victory Point development card is worth 1 victory point. Roads and played Knight cards do not directly award victory points. The first player to reach at least 10 victory points during their own turn wins."
+    },
+    {
+      "game": "Catan",
+      "topic": "initial setup",
+      "matchTerms": [
+        "how do you set up Catan",
+        "how does initial setup work",
+        "starting settlement placement",
+        "starting road placement",
+        "how do players place their starting settlements",
+        "how many starting settlements",
+        "how many starting roads",
+        "what resources do you get at the start"
+      ],
+      "verifiedAnswer": "In the standard Catan base game, players place their starting settlements and roads in two rounds. In the first round, each player places one settlement on an empty intersection and one road connected to it, proceeding clockwise from the starting player. In the second round, placement proceeds in reverse order, so the last player in the first round places their second settlement and road first. Each settlement must obey the distance rule. After placing the second settlement, each player receives one resource card for each terrain hex adjacent to that settlement. Starting resources are kept hidden from other players."
+    },
+    {
+      "game": "Catan",
+      "topic": "action phase and multiple builds",
+      "matchTerms": [
+        "what can you do during the action phase",
+        "what can you do after rolling the dice",
+        "what actions can you take on your turn",
+        "can you trade and build in the same turn",
+        "can you trade and build multiple things during the same turn",
+        "can you build multiple things in one turn",
+        "can you perform multiple actions",
+        "can you build more than one item"
+      ],
+      "verifiedAnswer": "In Catan, during the Action phase you may trade, build roads, build settlements, upgrade settlements to cities, and buy development cards. You may perform these actions as often as you like and in any order, provided you have the required resources and available pieces. You may therefore trade and build during the same turn and build multiple items if you can afford them and follow the placement rules."
+    },
+    {
+      "game": "Catan",
+      "topic": "building multiple settlements",
+      "matchTerms": [
+        "can you build more than one settlement in a single turn",
+        "can you build more than one settlement per turn",
+        "can you build multiple settlements in one turn",
+        "how many settlements can you build in one turn",
+        "build two settlements in one turn",
+        "build multiple settlements",
+        "more than one settlement in a turn"
+      ],
+      "verifiedAnswer": "Yes. In the standard Catan base game, you may build more than one settlement during the same turn if you have enough resources and available settlement pieces. Each settlement costs 1 brick, 1 lumber, 1 wool, and 1 grain. Every new settlement must connect to at least one of your own roads and obey the distance rule, which requires it to be at least two road edges away from every other settlement or city. You cannot exceed the five settlement pieces in your supply."
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+# SPRING AI – CHAPTER 3
+## Six-Step Practical Demonstration
+
+### 1. Prepare the environment
+
+Open PowerShell and run:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-25"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+
+java -version
+ollama list
+```
+
+Make sure Ollama is running and `gemma:2b` is installed.
+
+The projects are located under:
+
+```text
+C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch03
+```
+
+### 2. Start any demonstration project
+
+Each demonstration has its own folder. Replace the folder name below with the relevant project:
+
+```powershell
+Set-Location "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch03\board-game-buddy_1"
+
+.\gradlew.bat bootRun --args="--server.port=8081"
+```
+
+Keep this window open. Use a second PowerShell window to send requests.
+
+For normal JSON requests, use:
+
+```powershell
+$Body = @{
+    gameTitle = "Burger Battle"
+    question = "Explain what the Destroy! card does."
+} | ConvertTo-Json -Compress
+
+Invoke-RestMethod -Uri "http://localhost:8081/ask" -Method Post -ContentType "application/json" -Body $Body
+```
+
+---
+
+### STEP 1 – Templates and Validation
+
+**Project:** `board-game-buddy_1`
+
+Demonstrate how a prompt template receives parameters and how validation prevents empty input.
+
+Valid request:
+
+```powershell
+$Body = @{
+    gameTitle = "Checkers"
+    question = "How does a player win?"
+} | ConvertTo-Json -Compress
+
+Invoke-RestMethod -Uri "http://localhost:8081/ask" -Method Post -ContentType "application/json" -Body $Body
+```
+
+Validation test:
+
+```powershell
+$Body = @{
+    gameTitle = ""
+    question = "How do I play?"
+} | ConvertTo-Json -Compress
+
+Invoke-RestMethod -Uri "http://localhost:8081/ask" -Method Post -ContentType "application/json" -Body $Body
+```
+
+Expected: HTTP 400 with `Game title is required`.
+
+**Important code concepts:**
+- `@NotBlank`
+- `@Valid`
+- `.text(promptTemplate)`
+- `.param("gameTitle", question.gameTitle())`
+- `.param("question", question.question())`
+
+The template must use `{gameTitle}` to match the Java parameter name.
+
+---
+
+### STEP 2 – Hallucination vs. Stuffing
+
+**Projects:** `board-game-buddy_1` and `board-game-buddy_2`
+
+Ask the same question in both projects:
+
+```powershell
+$Body = @{
+    gameTitle = "Burger Battle"
+    question = "Explain what the Destroy! card does."
+} | ConvertTo-Json -Compress
+
+Invoke-RestMethod -Uri "http://localhost:8081/ask" -Method Post -ContentType "application/json" -Body $Body
+```
+
+In `_1`, the model answers without the supplied game rules.
+
+In `_2`, `GameRulesService` loads:
+
+```text
+src/main/resources/gameRules/burger_battle.txt
+```
+
+The rules are added to the prompt using:
+
+```java
+.param("rules", gameRules)
+```
+
+Also test a game without a rules file:
+
+```powershell
+$Body = @{
+    gameTitle = "Chess"
+    question = "Explain how castling works."
+} | ConvertTo-Json -Compress
+
+Invoke-RestMethod -Uri "http://localhost:8081/ask" -Method Post -ContentType "application/json" -Body $Body
+```
+
+Expected log:
+
+```text
+No rules found for game: Chess
+```
+
+**Concepts:**
+- Hallucination: AI-generated incorrect or invented information.
+- Stuffing: supplying reference information directly in the prompt.
+
+---
+
+### STEP 3 – System and User Roles
+
+**Project:** `board-game-buddy_3`
+
+Ask:
+
+```powershell
+$Body = @{
+    gameTitle = "Burger Battle"
+    question = "Explain what the Destroy! card does."
+} | ConvertTo-Json -Compress
+
+Invoke-RestMethod -Uri "http://localhost:8081/ask" -Method Post -ContentType "application/json" -Body $Body
+```
+
+The service separates instructions from the user's question:
+
+```java
+.system(systemSpec -> systemSpec
+    .text(promptTemplate)
+    .param("gameTitle", question.gameTitle())
+    .param("rules", gameRules))
+.user(question.question())
+.call()
+.content();
+```
+
+**Concepts:**
+- System role: instructions, game information and rules.
+- User role: the actual question.
+- `.call().content()`: sends the prompt and extracts the generated text.
+
+---
+
+### STEP 4 – Structured Java Objects and Lists
+
+**Projects:** `board-game-buddy_4` and `top-songs`
+
+For the board-game application, ask:
+
+```powershell
+$Body = @{
+    gameTitle = "Burger Battle"
+    question = "Explain what the Destroy! card does."
+} | ConvertTo-Json -Compress
+
+Invoke-RestMethod -Uri "http://localhost:8081/ask" -Method Post -ContentType "application/json" -Body $Body
+```
+
+The service converts the AI response into an `Answer` record:
+
+```java
+return chatClient.prompt()
+    .system(systemSpec -> systemSpec
+        .text(promptTemplate)
+        .param("gameTitle", question.gameTitle())
+        .param("rules", gameRules))
+    .user(question.question())
+    .call()
+    .entity(Answer.class);
+```
+
+The record:
+
+```java
+public record Answer(String gameTitle, String answer) {}
+```
+
+For the separate Top Songs application, navigate to:
+
+```powershell
+Set-Location "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch03\top-songs"
+```
+
+Start it:
+
+```powershell
+.\gradlew.bat bootRun --args="--server.port=8081"
+```
+
+Test:
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:8081/topSongs?year=2020" -Method Get
+```
+
+The controller uses:
+
+```java
+.entity(new ParameterizedTypeReference<List<String>>() {});
+```
+
+**Concept:** Spring AI can convert generated output into Java objects and collections. Structured output does not guarantee factual accuracy.
+
+---
+
+### STEP 5 – Streaming Responses
+
+**Project:** `board-game-buddy_5`
+
+The controller must use:
+
+```java
+@PostMapping(path="/ask", produces="text/event-stream")
+```
+
+The service streams the response:
+
+```java
+return chatClient.prompt()
+    .system(systemSpec -> systemSpec
+        .text(promptTemplate)
+        .param("gameTitle", question.gameTitle())
+        .param("rules", gameRules))
+    .user(question.question())
+    .stream()
+    .content();
+```
+
+Prepare the request:
+
+```powershell
+$Body = @{
+    gameTitle = "Burger Battle"
+    question = "Explain what the Destroy! card does."
+} | ConvertTo-Json -Compress
+
+$Body | Set-Content -Path .\request.json -Encoding ASCII
+```
+
+Send the streaming request:
+
+```powershell
+curl.exe -N -X POST "http://localhost:8081/ask" -H "Content-Type: application/json" -H "Accept: text/event-stream" --data-binary "@request.json"
+```
+
+Expected output contains multiple `data:` lines.
+
+**Concepts:**
+- `Flux<String>`
+- `.stream().content()`
+- Server-Sent Events (SSE)
+- `text/event-stream`
+
+Streaming allows the user to see parts of the answer as they arrive.
+
+---
+
+### STEP 6 – Token Usage
+
+**Project:** `board-game-buddy_6`
+
+The service captures the response metadata:
+
+```java
+var responseEntity = chatClient.prompt()
+    .system(systemSpec -> systemSpec
+        .text(promptTemplate)
+        .param("gameTitle", question.gameTitle())
+        .param("rules", gameRules))
+    .user(question.question())
+    .call()
+    .responseEntity(Answer.class);
+
+var response = responseEntity.response();
+
+var metadata = response.getMetadata();
+logUsage(metadata.getUsage());
+
+return responseEntity.entity();
+```
+
+Token logging:
+
+```java
+private void logUsage(Usage usage) {
+    log.info("Token usage: prompt={}, generation={}, total={}",
+        usage.getPromptTokens(),
+        usage.getCompletionTokens(),
+        usage.getTotalTokens());
+}
+```
+
+Send the Burger Battle request:
+
+```powershell
+$Body = @{
+    gameTitle = "Burger Battle"
+    question = "Explain what the Destroy! card does."
+} | ConvertTo-Json -Compress
+
+Invoke-RestMethod -Uri "http://localhost:8081/ask" -Method Post -ContentType "application/json" -Body $Body
+```
+
+Then send the Chess request:
+
+```powershell
+$Body = @{
+    gameTitle = "Chess"
+    question = "Explain how castling works."
+} | ConvertTo-Json -Compress
+
+Invoke-RestMethod -Uri "http://localhost:8081/ask" -Method Post -ContentType "application/json" -Body $Body
+```
+
+Check the application window for:
+
+```text
+Token usage: prompt=..., generation=..., total=...
+```
+
+Your actual demonstration results were:
+
+| Game | Prompt | Generation | Total |
+|---|---:|---:|---:|
+| Burger Battle | 1787 | 39 | 1826 |
+| Chess | 242 | 26 | 268 |
+| Chess (second request) | 242 | 44 | 286 |
+
+**Concept:** Prompt tokens measure the input sent to the model. Generation tokens measure the output produced. Total tokens combine both.
+
+---
+
+## FINAL CHECKLIST
+
+| Step | Demonstration | Project |
+|---|---|---|
+| 1 | Templates and validation | `_1` |
+| 2 | Hallucination and stuffing | `_1` and `_2` |
+| 3 | System and user roles | `_3` |
+| 4 | Java objects and lists | `_4` and `top-songs` |
+| 5 | Streaming responses | `_5` |
+| 6 | Token usage | `_6` |
+
+**Remember:** Stop each application using `Ctrl + C` before starting the next one.
+ All applications use port `8081`, so only run one at a time.

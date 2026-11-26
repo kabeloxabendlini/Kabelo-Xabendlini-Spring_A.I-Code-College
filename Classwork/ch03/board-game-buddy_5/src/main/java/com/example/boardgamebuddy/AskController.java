@@ -14,9 +14,8 @@ public class AskController {
     this.boardGameService = boardGameService;
   }
 
-  @PostMapping(path="/ask", produces="application/json")
+  @PostMapping(path="/ask", produces="text/event-stream")
   public Flux<String> ask(@RequestBody Question question) {
     return boardGameService.askQuestion(question);
   }
-
 }

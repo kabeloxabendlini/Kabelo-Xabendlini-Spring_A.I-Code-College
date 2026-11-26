@@ -28,6 +28,9 @@ dependencies {
     // Spring AI Ollama integration
     implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
 
+    // Spring AI OpenAI integration (test compilation only)
+    testImplementation 'org.springframework.ai:spring-ai-starter-model-openai'
+
     // Spring AOP support for Spring Retry's proxy-based retry mechanism
     runtimeOnly 'org.springframework.boot:spring-boot-starter-aop'
 
@@ -48,4 +51,3 @@ dependencyManagement {
 tasks.named('test') {
     useJUnitPlatform()
 }
-

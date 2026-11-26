@@ -17,7 +17,10 @@ import org.wiremock.spring.InjectWireMock;
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(properties = { "spring.ai.openai.api-key=test-key" })
+@SpringBootTest(properties = {
+    "spring.ai.model.chat=openai",
+    "spring.ai.openai.api-key=test-key"
+})
 @EnableWireMock(
     @ConfigureWireMock(baseUrlProperties = "spring.ai.openai.base-url")
 )

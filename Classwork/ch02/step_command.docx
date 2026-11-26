@@ -1,0 +1,116 @@
+# Chapter 2 – Code and Key Concepts Summary
+
+## 1. Relevancy Testing
+
+**Command:**
+```powershell
+.\gradlew.bat test --tests "SpringAiBoardGameServiceTests.evaluateRelevancy"
+```
+
+**Purpose:** Checks whether an AI-generated answer is relevant to the user's question.
+
+**Key Point:** The test passed successfully.
+
+## 2. Factual Accuracy Testing
+
+**Command:**
+```powershell
+.\gradlew.bat test --tests "SpringAiBoardGameServiceTests.evaluateFactualAccuracy"
+```
+
+**Purpose:** Evaluates whether the AI-generated answer is factually accurate.
+
+**Key Point:** The test passed. A temporary incorrect prompt was also tested, but the WireMock-based tests returned predefined responses, so changing the prompt did not affect their results.
+
+## 3. Runtime Self-Evaluation
+
+**Dependency in `build.gradle`:**
+```groovy
+runtimeOnly 'org.springframework.boot:spring-boot-starter-aop'
+```
+
+**Enable retry in `BoardGameBuddyApplication.java`:**
+```java
+@EnableRetry
+@SpringBootApplication
+public class BoardGameBuddyApplication {
+}
+```
+
+**Purpose:** Enables Spring Retry and AOP support so the application can retry unsuccessful answer evaluations.
+
+The original `SpringAiBoardGameService` was disabled as a Spring service, while `SelfEvaluatingBoardGameService` was enabled using `@Service` and `@Primary`.
+
+**Key Point:** The application generates an answer, evaluates its relevance, and retries if the answer is not relevant.
+
+## 4. Retry and Recovery
+
+**In `SelfEvaluatingBoardGameService.java`:**
+
+```java
+@Retryable(retryFor = AnswerNotRelevantException.class)
+```
+Tells Spring to retry when an answer fails the relevancy check.
+
+```java
+@Recover
+```
+Defines the fallback method called when all retry attempts fail.
+
+**Relevancy condition:**
+```java
+if (!relevant) {
+    throw new AnswerNotRelevantException(
+            question.question(),
+            answerText
+    );
+}
+```
+
+If the answer is not relevant, the application throws an exception to trigger another attempt.
+
+**Logging in `application.properties`:**
+```properties
+logging.level.org.springframework.retry=DEBUG
+```
+
+Enables debug logging to observe retry attempts and recovery.
+
+**Key Point:** The forced-failure demonstration confirmed three total attempts before the recovery method was called.
+
+## 5. Running the Application
+
+**Command:**
+```powershell
+.\gradlew.bat bootRun --args="--server.port=8081"
+```
+
+The application successfully started using Java 25.0.1 and Spring Boot 3.5.5.
+
+**POST Request:**
+```powershell
+$Body = @{
+    question = "What is the purpose of the blue crystal in the fictional board game Starfall?"
+} | ConvertTo-Json
+
+Invoke-RestMethod `
+    -Uri "http://localhost:8081/ask" `
+    -Method Post `
+    -ContentType "application/json" `
+    -Body $Body
+```
+
+**Result:**
+```text
+UNVERIFIED AI-GENERATED ANSWER: The purpose of the blue crystal...
+```
+
+The final request confirmed that the restored self-evaluation service was working.
+
+---
+
+### Chapter 2 – Key Takeaway
+
+Spring AI applications can evaluate their generated answers, 
+retry when answers fail relevancy checks, and provide a fallback response when repeated attempts
+are unsuccessful.

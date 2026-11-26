@@ -1,26 +1,29 @@
 package com.example.boardgamebuddy;
 
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.evaluation.RelevancyEvaluator;
 import org.springframework.ai.chat.prompt.ChatOptions;
-import org.springframework.ai.chat.prompt.PromptTemplate;
-import org.springframework.ai.evaluation.EvaluationRequest;
-import org.springframework.ai.evaluation.EvaluationResponse;
 import org.springframework.context.annotation.Primary;
 import org.springframework.retry.annotation.Recover;
 import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
+
+import java.util.Locale;
+import java.util.Optional;
 
 @Service
 @Primary
 public class SelfEvaluatingBoardGameService implements BoardGameService {
 
     private final ChatClient chatClient;
-    private final RelevancyEvaluator evaluator;
+    private final ChatClient evaluatorClient;
+    private final BoardGameKnowledgeBase knowledgeBase;
 
-    public SelfEvaluatingBoardGameService(ChatClient.Builder chatClientBuilder) {
+    public SelfEvaluatingBoardGameService(
+            ChatClient.Builder chatClientBuilder,
+            BoardGameKnowledgeBase knowledgeBase) {
 
-        // Use the local Gemma model to generate answers.
+        this.knowledgeBase = knowledgeBase;
+
         var chatOptions = ChatOptions.builder()
                 .model("gemma:2b")
                 .build();
@@ -29,33 +32,8 @@ public class SelfEvaluatingBoardGameService implements BoardGameService {
                 .defaultOptions(chatOptions)
                 .build();
 
-        // Create a separate client for evaluating answer relevance.
-        ChatClient.Builder evaluatorClientBuilder = chatClientBuilder.clone()
-                .defaultOptions(chatOptions);
-
-        // Instruct the model to return only YES or NO.
-        PromptTemplate evaluationPrompt = new PromptTemplate("""
-                You are evaluating whether an answer is relevant to a question.
-
-                Question:
-                {query}
-
-                Answer:
-                {response}
-
-                Is the answer relevant to the question?
-
-                Reply with exactly one word:
-                YES
-                or
-                NO
-
-                Do not include punctuation or any explanation.
-                """);
-
-        this.evaluator = RelevancyEvaluator.builder()
-                .chatClientBuilder(evaluatorClientBuilder)
-                .promptTemplate(evaluationPrompt)
+        this.evaluatorClient = chatClientBuilder.clone()
+                .defaultOptions(chatOptions)
                 .build();
     }
 
@@ -63,49 +41,140 @@ public class SelfEvaluatingBoardGameService implements BoardGameService {
     @Retryable(retryFor = AnswerNotRelevantException.class)
     public Answer askQuestion(Question question) {
 
-        // Generate an answer to the user's question.
+        // First, check the trusted local knowledge base.
+        Optional<String> verifiedAnswer =
+                knowledgeBase.findVerifiedAnswer(question.question());
+
+        if (verifiedAnswer.isPresent()) {
+
+            System.out.println(
+                    "DEBUG - Answer retrieved from local knowledge base."
+            );
+
+            return new Answer(verifiedAnswer.get());
+        }
+
+        // If no verified fact exists, ask Ollama.
+        System.out.println(
+                "DEBUG - No verified knowledge-base answer found."
+        );
+
         var answerText = chatClient.prompt()
+                .system("""
+                        You are a board game assistant.
+
+                        Answer the user's question as accurately as possible.
+
+                        Do not invent board game rules, components,
+                        resources, or gameplay mechanics.
+
+                        If you do not know the answer, say so clearly.
+
+                        Keep your answer concise.
+                        """)
                 .user(question.question())
                 .call()
                 .content();
 
-        // Check whether the answer is relevant.
+        System.out.println("DEBUG - Generated answer: " + answerText);
+
+        // Check whether the generated answer addresses the question.
         evaluateRelevancy(question, answerText);
 
-        return new Answer(answerText);
+        // The answer has not been independently fact-checked.
+        System.out.println(
+                "DEBUG - Returning an unverified AI-generated answer."
+        );
+
+        return new Answer(
+                "UNVERIFIED AI-GENERATED ANSWER: "
+                        + answerText
+                        + "\n\nThis answer has not been independently "
+                        + "verified against the local knowledge base."
+        );
     }
 
     @Recover
     public Answer recover(AnswerNotRelevantException exception) {
 
-        // Return a fallback if all attempts fail the relevance check.
+        System.out.println(
+                "DEBUG - Relevancy check failed. Recovery method called."
+        );
+
         return new Answer(
-                "I'm sorry, I wasn't able to answer the question."
+                "I'm sorry, I wasn't able to provide a relevant answer."
         );
     }
 
-    private void evaluateRelevancy(Question question, String answerText) {
+    private void evaluateRelevancy(
+            Question question,
+            String answerText) {
 
-        var evaluationRequest =
-                new EvaluationRequest(question.question(), answerText);
+        String evaluationPrompt = """
+                You are a strict and critical answer evaluator.
 
-        EvaluationResponse evaluationResponse =
-                evaluator.evaluate(evaluationRequest);
+                Your task is to determine whether the answer adequately
+                addresses the exact question asked.
 
-        System.out.println("DEBUG - Generated answer: " + answerText);
+                QUESTION:
+                %s
+
+                ANSWER:
+                %s
+
+                Evaluation rules:
+
+                1. Identify exactly what information the question requests.
+                2. Check whether the answer provides that information.
+                3. Do not accept an answer merely because it discusses
+                   the same subject or mentions related keywords.
+                4. Reject answers that avoid the question, contradict
+                   themselves, or provide an unrelated explanation.
+                5. If the answer omits the essential information requested,
+                   reject it.
+                6. If you are uncertain, reject it.
+
+                IMPORTANT:
+                You are evaluating relevance only.
+                Do not confuse relevance with factual accuracy.
+
+                Return exactly one word:
+
+                YES - only if the answer adequately addresses the question.
+                NO - if it does not.
+
+                Do not provide an explanation.
+                Do not include any other text.
+                """.formatted(question.question(), answerText);
+
+        String evaluationResponse = evaluatorClient.prompt()
+                .user(evaluationPrompt)
+                .call()
+                .content();
+
+        String normalizedResponse = evaluationResponse == null
+                ? ""
+                : evaluationResponse.strip().toUpperCase(Locale.ROOT);
+
+        String firstWord = normalizedResponse
+                .split("\\s+", 2)[0]
+                .replaceAll("[^A-Z]", "");
+
+        boolean relevant = firstWord.equals("YES");
+
         System.out.println(
-                "DEBUG - Relevancy passed: " + evaluationResponse.isPass()
-        );
-        System.out.println(
-                "DEBUG - Relevancy feedback: " + evaluationResponse.getFeedback()
+                "DEBUG - Relevancy response: " + evaluationResponse
         );
 
-        if (!evaluationResponse.isPass()) {
-            throw new AnswerNotRelevantException(
-                    question.question(),
-                    answerText
-            );
-        }
+        System.out.println(
+                "DEBUG - Relevancy passed: " + relevant
+        );
+
+        	        if (!relevant) {
+        throw new AnswerNotRelevantException(
+                question.question(),
+                answerText
+    	    );
+	}
     }
 }
-
