@@ -1,6 +1,8 @@
 1.) 1.) $env:JAVA_HOME = "C:\Program Files\Java\jdk-25"
         $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 
+1.) 2.) cd "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch04\board-game-buddy_1"
+
     2.) docker compose up -d
         docker ps
       
@@ -39,9 +41,14 @@
         
     3.) .\gradlew.bat bootRun
 
-    4.) curl.exe -s -X POST http://localhost:8080/ask -H "Content-Type: application/json" --data "@q-grave.json"
-        curl.exe -s -X POST http://localhost:8080/ask -H "Content-Type: application/json" --data "@q-monastery.json"
+    4.) curl.exe -s -X POST "http://localhost:8081/ask" `
+        -H "Content-Type: application/json" `
+        --data-binary "@q-grave.json"
 
+        curl.exe -s -X POST "http://localhost:8081/ask" `
+        -H "Content-Type: application/json" `
+        --data-binary "@q-monastery.json"
+        
 4.) 1.) cd "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch04\board-game-buddy_3"
 
     1.) .\gradlew.bat bootRun. Send q-grave.json and q-monastery.json
