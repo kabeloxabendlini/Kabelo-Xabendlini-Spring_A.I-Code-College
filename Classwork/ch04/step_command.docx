@@ -1,0 +1,61 @@
+1.) 1.) $env:JAVA_HOME = "C:\Program Files\Java\jdk-25"
+        $env:Path = "$env:JAVA_HOME\bin;$env:Path"
+
+    2.) docker compose up -d
+        docker ps
+      
+    3.) java -version 
+    
+    4.) javac -version
+    
+    5.) .\gradlew.bat -version
+    
+    6.) .\gradlew.bat --stop 
+    
+    7.) $env:FILE_SUPPLIER_DIRECTORY
+
+    8.) Invoke-RestMethod http://localhost:6333/collections | ConvertTo-Json -Depth 5
+
+    9.) $env:SPRING_DOCKER_COMPOSE_ENABLED="false"
+
+    10.) .\gradlew.bat bootRun
+
+2.) 1.) cd "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch04\game-rules-loader"
+
+    2.) $env:SPRING_AI_OPENAI_API_KEY="sk-...your key..."
+        New-Item -ItemType Directory -Force C:\dropoff
+        $env:FILE_SUPPLIER_DIRECTORY="C:\dropoff"
+        .\gradlew.bat bootRun
+    
+    3.) Copy-Item ..\ch03\board-game-buddy_2\src\main\resources\gameRules\burger_battle.txt C:\dropoff\
+
+    4.) (Invoke-RestMethod -Method Post -Uri http://localhost:6333/collections/board-game-buddy/points/count -ContentType 'application/json' -Body '{"exact":true}').result
+
+3.) 1.) C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch04\board-game-buddy_1
+
+    2.) cd ch04\board-game-buddy_1
+        $env:SPRING_AI_OPENAI_API_KEY="sk-...your key..."
+        $env:SPRING_DOCKER_COMPOSE_ENABLED="false"
+        
+    3.) .\gradlew.bat bootRun
+
+    4.) curl.exe -s -X POST http://localhost:8080/ask -H "Content-Type: application/json" --data "@q-grave.json"
+        curl.exe -s -X POST http://localhost:8080/ask -H "Content-Type: application/json" --data "@q-monastery.json"
+
+4.) 1.) cd "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch04\board-game-buddy_3"
+
+    1.) .\gradlew.bat bootRun. Send q-grave.json and q-monastery.json
+
+    2.) curl.exe -s -X POST http://localhost:8080/ask -H "Content-Type: application/json" --data "@q-af.json"
+
+    3.) docker compose stop     # pause Qdrant; the loaded chunks are kept for next time
+        docker compose down     # remove the container; this compose file has no volume, so the chunks are deleted
+
+
+
+
+
+
+
+
+

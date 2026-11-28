@@ -40,7 +40,7 @@ dependencies {
     implementation 'org.springframework.cloud:spring-cloud-function-context'
     implementation 'org.springframework.cloud.fn:spring-file-supplier'
     implementation 'org.springframework.ai:spring-ai-tika-document-reader'
-    implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+    implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
     implementation(
         'org.springframework.ai:spring-ai-starter-vector-store-qdrant')
     implementation 'org.springframework.ai:spring-ai-advisors-vector-store'
@@ -51,3 +51,4 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+

@@ -1,5 +1,9 @@
 package com.example.gamerulesloader;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -28,17 +32,13 @@ import reactor.core.scheduler.Schedulers;
 @SpringBootApplication
 public class GameRulesLoaderApplication {
 
-  
   private static final Logger LOGGER =
       LoggerFactory.getLogger(GameRulesLoaderApplication.class);
-
-  
 
   public static void main(String[] args) {
     SpringApplication.run(GameRulesLoaderApplication.class, args);
   }
 
-  
   @Bean
   ApplicationRunner go(FunctionCatalog catalog) {
     Runnable composedFunction = catalog.lookup(null);
@@ -46,21 +46,18 @@ public class GameRulesLoaderApplication {
       composedFunction.run();
     };
   }
-  
 
-  
   @Bean
   Function<Flux<byte[]>, Flux<Document>> documentReader() {
     return resourceFlux -> resourceFlux
         .map(fileBytes ->
-          new TikaDocumentReader(
-              new ByteArrayResource(fileBytes))
-          .get()
-          .getFirst()).subscribeOn(Schedulers.boundedElastic());
+            new TikaDocumentReader(
+                new ByteArrayResource(fileBytes))
+                .get()
+                .getFirst())
+        .subscribeOn(Schedulers.boundedElastic());
   }
-  
 
-  
   @Bean
   Function<Flux<Document>, Flux<List<Document>>> splitter() {
     var splitter = new TokenTextSplitter();
@@ -70,27 +67,43 @@ public class GameRulesLoaderApplication {
                 .apply(List.of(incoming)))
             .subscribeOn(Schedulers.boundedElastic());
   }
-  
 
-  
   @Value("classpath:/promptTemplates/nameOfTheGame.st")
   Resource nameOfTheGameTemplateResource;
 
   @Bean
   Function<Flux<List<Document>>, Flux<List<Document>>>
-              titleDeterminer(ChatClient.Builder chatClientBuilder) {
+      titleDeterminer(ChatClient.Builder chatClientBuilder) {
 
     var chatClient = chatClientBuilder.build();
 
     return documentListFlux -> documentListFlux
         .map(documents -> {
           if (!documents.isEmpty()) {
-            var firstDocument = documents.getFirst(); 
+            var firstDocument = documents.getFirst();
+
+            // Diagnostic log: measure the text sent to Ollama.
+            LOGGER.info(
+                "First document chunk contains {} characters and {} words.",
+                firstDocument.getText().length(),
+                firstDocument.getText().split("\\s+").length);
+
+            // Save the exact first chunk outside the watched directory.
+            try {
+              Files.writeString(
+                  Path.of("C:\\temp\\first-chunk.txt"),
+                  firstDocument.getText());
+
+              LOGGER.info(
+                  "Saved first document chunk to C:\\temp\\first-chunk.txt");
+            } catch (IOException e) {
+              throw new UncheckedIOException(e);
+            }
 
             var gameTitle = chatClient.prompt()
                 .user(userSpec -> userSpec
                     .text(nameOfTheGameTemplateResource)
-                    .param("document", firstDocument.getText())) 
+                    .param("document", firstDocument.getText()))
                 .call()
                 .entity(GameTitle.class);
 
@@ -102,34 +115,31 @@ public class GameRulesLoaderApplication {
             }
 
             LOGGER.info("Determined game title to be {}", gameTitle.title());
+
             documents = documents.stream().peek(document -> {
               document.getMetadata()
-                  .put("gameTitle", gameTitle.getNormalizedTitle()); 
+                  .put("gameTitle", gameTitle.getNormalizedTitle());
             }).toList();
           }
 
           return documents;
         });
   }
-  
 
-  
   @Bean
   Consumer<Flux<List<Document>>> vectorStoreConsumer(VectorStore vectorStore) {
     return documentFlux -> documentFlux
-      .doOnNext(documents -> {
-        if (!documents.isEmpty()) {
-          var docCount = documents.size();
-          LOGGER.info("Writing {} documents to vector store.", docCount);
+        .doOnNext(documents -> {
+          if (!documents.isEmpty()) {
+            var docCount = documents.size();
+            LOGGER.info("Writing {} documents to vector store.", docCount);
 
-          vectorStore.accept(documents);
+            vectorStore.accept(documents);
 
-          LOGGER.info(
-              "{} documents have been written to vector store.", docCount);
-        }
-      })
-      .subscribe();
+            LOGGER.info(
+                "{} documents have been written to vector store.", docCount);
+          }
+        })
+        .subscribe();
   }
-  
-
 }
