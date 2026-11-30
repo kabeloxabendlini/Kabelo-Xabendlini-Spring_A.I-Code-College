@@ -29,11 +29,14 @@
         $env:FILE_SUPPLIER_DIRECTORY="C:\dropoff"
         .\gradlew.bat bootRun
     
-    3.) Copy-Item ..\ch03\board-game-buddy_2\src\main\resources\gameRules\burger_battle.txt C:\dropoff\
+    3.) Copy-Item ..\..\ch03\board-game-buddy_2\src\main\resources\gameRules\burger_battle.txt C:\dropoff\
+
+    3.1.) Get-Item C:\dropoff\burger_battle.txt |
+          Select-Object FullName, Length, LastWriteTime
 
     4.) (Invoke-RestMethod -Method Post -Uri http://localhost:6333/collections/board-game-buddy/points/count -ContentType 'application/json' -Body '{"exact":true}').result
 
-3.) 1.) C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch04\board-game-buddy_1
+3.) 1.) cd "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch04\board-game-buddy_1"
 
     2.) cd ch04\board-game-buddy_1
         $env:SPRING_AI_OPENAI_API_KEY="sk-...your key..."
@@ -43,15 +46,31 @@
 
     4.) curl.exe -s -X POST "http://localhost:8081/ask" `
         -H "Content-Type: application/json" `
-        --data-binary "@q-grave.json"
+        --data-binary "@..\board-game-buddy_3\q-grave.json"
+
 
         curl.exe -s -X POST "http://localhost:8081/ask" `
         -H "Content-Type: application/json" `
-        --data-binary "@q-monastery.json"
+        --data-binary "@..\board-game-buddy_3\q-monastery.json"
+
         
 4.) 1.) cd "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch04\board-game-buddy_3"
 
-    1.) .\gradlew.bat bootRun. Send q-grave.json and q-monastery.json
+    1.) .\gradlew.bat --no-daemon bootRun
+
+    1.1) $Body = Get-Content .\q-grave.json -Raw
+
+         Invoke-RestMethod -Uri "http://localhost:8081/ask" `
+         -Method Post `
+         -ContentType "application/json" `
+         -Body $Body
+
+    1.2) $Body = Get-Content .\q-monastery.json -Raw
+
+         Invoke-RestMethod -Uri "http://localhost:8081/ask" `
+         -Method Post `
+         -ContentType "application/json" `
+         -Body $Body
 
     2.) curl.exe -s -X POST http://localhost:8080/ask -H "Content-Type: application/json" --data "@q-af.json"
 
