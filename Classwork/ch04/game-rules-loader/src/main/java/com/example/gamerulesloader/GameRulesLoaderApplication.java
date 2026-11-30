@@ -87,7 +87,7 @@ public class GameRulesLoaderApplication {
                 return new TikaDocumentReader(
                     new ByteArrayResource(fileBytes))
                     .get()
-                    .getFirst();
+                    .get(0);
             })
             .subscribeOn(Schedulers.boundedElastic());
     }
@@ -124,7 +124,7 @@ public class GameRulesLoaderApplication {
                     error))
             .map(documents -> {
                 if (!documents.isEmpty()) {
-                    var firstDocument = documents.getFirst();
+                    var firstDocument = documents.get(0);
 
                     LOGGER.info(
                         "First document chunk contains {} characters and {} words.",

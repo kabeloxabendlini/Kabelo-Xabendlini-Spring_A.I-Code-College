@@ -1,0 +1,207 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.1.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+
+> Task :bootRun
+  _____                 ___       __          __                __       
+ / ___/__ ___ _  ___   / _ \__ __/ /__ ___   / /  ___  ___ ____/ /__ ____
+/ (_ / _ `/  ' \/ -_) / , _/ // / / -_|_-<  / /__/ _ \/ _ `/ _  / -_) __/
+\___/\_,_/_/_/_/\__/ /_/|_|\_,_/_/\__/___/ /____/\___/\_,_/\_,_/\__/_/
+
+                                          v
+                                          Powered by Spring Boot 3.5.5
+
+2026-11-30T20:35:15.380+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : Starting GameRulesLoaderApplication using Java 17.0.20.1 with PID 7440 (C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch04\game-rules-loader\build\classes\java\main started by Admin in C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch04\game-rules-loader)
+2026-11-30T20:35:15.421+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T20:35:22.773+02:00  INFO 7440 --- [           main] faultConfiguringBeanFactoryPostProcessor : No bean named 'errorChannel' has been explicitly defined. Therefore, a default PublishSubscribeChannel will be created.
+2026-11-30T20:35:22.844+02:00  INFO 7440 --- [           main] faultConfiguringBeanFactoryPostProcessor : No bean named 'integrationHeaderChannelRegistry' has been explicitly defined. Therefore, a default DefaultHeaderChannelRegistry will be created.
+2026-11-30T20:35:35.092+02:00  WARN 7440 --- [           main] io.qdrant.client.QdrantGrpcClient        : Qdrant client version 1.13.0 is incompatible with server version 1.20.2. Major versions should match and minor version difference must not exceed 1. Set checkCompatibility=false to skip version check.
+2026-11-30T20:35:41.510+02:00  INFO 7440 --- [           main] o.s.i.endpoint.EventDrivenConsumer       : Adding {logging-channel-adapter:_org.springframework.integration.errorLogger} as a subscriber to the 'errorChannel' channel
+2026-11-30T20:35:41.513+02:00  INFO 7440 --- [           main] o.s.i.channel.PublishSubscribeChannel    : Channel 'application.errorChannel' has 1 subscriber(s).
+2026-11-30T20:35:41.517+02:00  INFO 7440 --- [           main] o.s.i.endpoint.EventDrivenConsumer       : started bean '_org.springframework.integration.errorLogger'
+2026-11-30T20:35:41.610+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : Started GameRulesLoaderApplication in 30.75 seconds (process running for 36.806)
+2026-11-30T20:35:41.622+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : Functions registered in catalog: [documentReader, vectorStoreConsumer, vectorStore, splitter, functionRouter, titleDeterminer, fileSupplier]
+2026-11-30T20:35:41.639+02:00  WARN 7440 --- [           main] c.f.c.c.BeanFactoryAwareFunctionRegistry : Failed to locate function 'fileSupplier' for function definition 'fileSupplier'. Returning null.
+2026-11-30T20:35:41.733+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : Function lookup [fileSupplier]: org.springframework.cloud.function.context.catalog.SimpleFunctionRegistry$FunctionInvocationWrapper
+2026-11-30T20:35:41.734+02:00  WARN 7440 --- [           main] c.f.c.c.BeanFactoryAwareFunctionRegistry : Failed to locate function 'documentReader' for function definition 'documentReader'. Returning null.
+2026-11-30T20:35:41.738+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : Function lookup [documentReader]: org.springframework.cloud.function.context.catalog.SimpleFunctionRegistry$FunctionInvocationWrapper
+2026-11-30T20:35:41.739+02:00  WARN 7440 --- [           main] c.f.c.c.BeanFactoryAwareFunctionRegistry : Failed to locate function 'splitter' for function definition 'splitter'. Returning null.
+2026-11-30T20:35:41.742+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : Function lookup [splitter]: org.springframework.cloud.function.context.catalog.SimpleFunctionRegistry$FunctionInvocationWrapper
+2026-11-30T20:35:41.744+02:00  WARN 7440 --- [           main] c.f.c.c.BeanFactoryAwareFunctionRegistry : Failed to locate function 'titleDeterminer' for function definition 'titleDeterminer'. Returning null.
+2026-11-30T20:35:41.747+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : Function lookup [titleDeterminer]: org.springframework.cloud.function.context.catalog.SimpleFunctionRegistry$FunctionInvocationWrapper
+2026-11-30T20:35:41.749+02:00  WARN 7440 --- [           main] c.f.c.c.BeanFactoryAwareFunctionRegistry : Failed to locate function 'vectorStoreConsumer' for function definition 'vectorStoreConsumer'. Returning null.
+2026-11-30T20:35:41.770+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : Function lookup [vectorStoreConsumer]: org.springframework.cloud.function.context.catalog.SimpleFunctionRegistry$FunctionInvocationWrapper
+2026-11-30T20:35:41.772+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : Looking up the composed file-processing function.
+2026-11-30T20:35:41.787+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : Starting the file-processing function.
+2026-11-30T20:35:41.808+02:00  INFO 7440 --- [           main] c.e.g.GameRulesLoaderApplication         : TITLE DETERMINER: Subscribed.
+2026-11-30T20:35:42.048+02:00  INFO 7440 --- [oundedElastic-2] o.s.i.endpoint.EventDrivenConsumer       : Adding {transformer} as a subscriber to the 'fileReadingFlow.channel#1' channel
+2026-11-30T20:35:42.049+02:00  INFO 7440 --- [oundedElastic-2] o.s.integration.channel.DirectChannel    : Channel 'application.fileReadingFlow.channel#1' has 1 subscriber(s).
+2026-11-30T20:35:42.049+02:00  INFO 7440 --- [oundedElastic-2] o.s.i.endpoint.EventDrivenConsumer       : started bean 'fileReadingFlow.org.springframework.integration.config.ConsumerEndpointFactoryBean#1'; from source: 'org.springframework.cloud.fn.supplier.file.FileSupplierConfiguration$FileMessageSourceConfiguration.fileReadingFlow(reactor.core.publisher.Flux)'
+2026-11-30T20:35:42.085+02:00  INFO 7440 --- [oundedElastic-2] o.s.i.endpoint.ReactiveStreamsConsumer   : started bean 'fileReadingFlow.org.springframework.integration.config.ConsumerEndpointFactoryBean#0'; from source: 'org.springframework.cloud.fn.supplier.file.FileSupplierConfiguration$FileMessageSourceConfiguration.fileReadingFlow(reactor.core.publisher.Flux)'
+2026-11-30T20:35:46.360+02:00  INFO 7440 --- [oundedElastic-3] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-11-30T20:35:46.378+02:00  INFO 7440 --- [oundedElastic-3] c.e.g.GameRulesLoaderApplication         : First document chunk contains 3680 characters and 649 words.
+2026-11-30T20:35:46.393+02:00  INFO 7440 --- [oundedElastic-3] c.e.g.GameRulesLoaderApplication         : Saved first document chunk to C:\temp\first-chunk.txt
+2026-11-30T20:36:21.358+02:00  INFO 7440 --- [oundedElastic-3] c.e.g.GameRulesLoaderApplication         : Determined game title to be Burger Battle
+2026-11-30T20:36:21.363+02:00  INFO 7440 --- [oundedElastic-3] c.e.g.GameRulesLoaderApplication         : Writing 2 documents to vector store.
+2026-11-30T20:36:52.745+02:00  WARN 7440 --- [oundedElastic-3] c.e.g.GameRulesLoaderApplication         : TITLE DETERMINER: Pipeline cancelled.
+2026-11-30T20:36:52.747+02:00  INFO 7440 --- [oundedElastic-3] o.s.i.endpoint.ReactiveStreamsConsumer   : stopped bean 'fileReadingFlow.org.springframework.integration.config.ConsumerEndpointFactoryBean#0'; from source: 'org.springframework.cloud.fn.supplier.file.FileSupplierConfiguration$FileMessageSourceConfiguration.fileReadingFlow(reactor.core.publisher.Flux)'
+2026-11-30T20:36:52.748+02:00  INFO 7440 --- [oundedElastic-3] o.s.i.endpoint.EventDrivenConsumer       : Removing {transformer} as a subscriber to the 'fileReadingFlow.channel#1' channel
+2026-11-30T20:36:52.748+02:00  INFO 7440 --- [oundedElastic-3] o.s.integration.channel.DirectChannel    : Channel 'application.fileReadingFlow.channel#1' has 0 subscriber(s).
+2026-11-30T20:36:52.749+02:00  INFO 7440 --- [oundedElastic-3] o.s.i.endpoint.EventDrivenConsumer       : stopped bean 'fileReadingFlow.org.springframework.integration.config.ConsumerEndpointFactoryBean#1'; from source: 'org.springframework.cloud.fn.supplier.file.FileSupplierConfiguration$FileMessageSourceConfiguration.fileReadingFlow(reactor.core.publisher.Flux)'
+2026-11-30T20:36:52.749+02:00 ERROR 7440 --- [oundedElastic-3] reactor.core.publisher.Operators         : Operator called default onErrorDropped
+
+reactor.core.Exceptions$ErrorCallbackNotImplemented: org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://localhost:11434/api/embed": Request was interrupted: null
+Caused by: org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://localhost:11434/api/embed": Request was interrupted: null
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.createResourceAccessException(DefaultRestClient.java:704) ~[spring-web-6.2.10.jar:6.2.10]
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:589) ~[spring-web-6.2.10.jar:6.2.10]
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:540) ~[spring-web-6.2.10.jar:6.2.10]
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:680) ~[spring-web-6.2.10.jar:6.2.10]
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:821) ~[spring-web-6.2.10.jar:6.2.10]
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.body(DefaultRestClient.java:757) ~[spring-web-6.2.10.jar:6.2.10]
+	at org.springframework.ai.ollama.api.OllamaApi.embed(OllamaApi.java:181) ~[spring-ai-ollama-1.0.3.jar:1.0.3]
+	at org.springframework.ai.ollama.OllamaEmbeddingModel.lambda$call$2(OllamaEmbeddingModel.java:123) ~[spring-ai-ollama-1.0.3.jar:1.0.3]
+	at io.micrometer.observation.Observation.observe(Observation.java:564) ~[micrometer-observation-1.15.3.jar:1.15.3]
+	at org.springframework.ai.ollama.OllamaEmbeddingModel.call(OllamaEmbeddingModel.java:122) ~[spring-ai-ollama-1.0.3.jar:1.0.3]
+	at org.springframework.ai.embedding.EmbeddingModel.embed(EmbeddingModel.java:91) ~[spring-ai-model-1.0.3.jar:1.0.3]
+	at org.springframework.ai.vectorstore.qdrant.QdrantVectorStore.doAdd(QdrantVectorStore.java:179) ~[spring-ai-qdrant-store-1.0.3.jar:1.0.3]
+	at org.springframework.ai.vectorstore.observation.AbstractObservationVectorStore.lambda$add$1(AbstractObservationVectorStore.java:85) ~[spring-ai-vector-store-1.0.3.jar:1.0.3]
+	at io.micrometer.observation.Observation.observe(Observation.java:498) ~[micrometer-observation-1.15.3.jar:1.15.3]
+	at org.springframework.ai.vectorstore.observation.AbstractObservationVectorStore.add(AbstractObservationVectorStore.java:85) ~[spring-ai-vector-store-1.0.3.jar:1.0.3]
+	at org.springframework.ai.vectorstore.VectorStore.accept(VectorStore.java:55) ~[spring-ai-vector-store-1.0.3.jar:1.0.3]
+	at com.example.gamerulesloader.GameRulesLoaderApplication.lambda$vectorStoreConsumer$13(GameRulesLoaderApplication.java:199) ~[main/:na]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:185) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxSubscribeOn$SubscribeOnSubscriber.onNext(FluxSubscribeOn.java:151) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxSubscribeOn$SubscribeOnSubscriber.onNext(FluxSubscribeOn.java:151) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxRefCount$RefCountInner.onNext(FluxRefCount.java:242) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPublish$PublishSubscriber.drain(FluxPublish.java:571) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPublish$PublishSubscriber.onNext(FluxPublish.java:310) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.SinkManyEmitterProcessor.drain(SinkManyEmitterProcessor.java:476) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.SinkManyEmitterProcessor.tryEmitNext(SinkManyEmitterProcessor.java:273) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.SinkManySerialized.tryEmitNext(SinkManySerialized.java:100) ~[reactor-core-3.7.9.jar:3.7.9]
+	at org.springframework.integration.channel.FluxMessageChannel.tryEmitMessage(FluxMessageChannel.java:100) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.FluxMessageChannel.doSend(FluxMessageChannel.java:80) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.AbstractMessageChannel.sendInternal(AbstractMessageChannel.java:436) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.AbstractMessageChannel.send(AbstractMessageChannel.java:343) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.messaging.core.GenericMessagingTemplate.doSend(GenericMessagingTemplate.java:187) ~[spring-messaging-6.2.10.jar:6.2.10]
+	at org.springframework.messaging.core.GenericMessagingTemplate.doSend(GenericMessagingTemplate.java:166) ~[spring-messaging-6.2.10.jar:6.2.10]
+	at org.springframework.messaging.core.GenericMessagingTemplate.doSend(GenericMessagingTemplate.java:47) ~[spring-messaging-6.2.10.jar:6.2.10]
+	at org.springframework.messaging.core.AbstractMessageSendingTemplate.send(AbstractMessageSendingTemplate.java:109) ~[spring-messaging-6.2.10.jar:6.2.10]
+	at org.springframework.integration.handler.AbstractMessageProducingHandler.sendOutput(AbstractMessageProducingHandler.java:531) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageProducingHandler.doProduceOutput(AbstractMessageProducingHandler.java:358) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageProducingHandler.produceOutput(AbstractMessageProducingHandler.java:290) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageProducingHandler.sendOutputs(AbstractMessageProducingHandler.java:254) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractReplyProducingMessageHandler.handleMessageInternal(AbstractReplyProducingMessageHandler.java:152) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageHandler.doHandleMessage(AbstractMessageHandler.java:105) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageHandler.handleMessage(AbstractMessageHandler.java:73) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.dispatcher.AbstractDispatcher.tryOptimizedDispatch(AbstractDispatcher.java:132) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.dispatcher.UnicastingDispatcher.doDispatch(UnicastingDispatcher.java:148) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.dispatcher.UnicastingDispatcher.dispatch(UnicastingDispatcher.java:121) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.AbstractSubscribableChannel.doSend(AbstractSubscribableChannel.java:72) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.AbstractMessageChannel.sendInternal(AbstractMessageChannel.java:436) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.AbstractMessageChannel.send(AbstractMessageChannel.java:343) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.messaging.core.GenericMessagingTemplate.doSend(GenericMessagingTemplate.java:187) ~[spring-messaging-6.2.10.jar:6.2.10]
+	at org.springframework.messaging.core.GenericMessagingTemplate.doSend(GenericMessagingTemplate.java:166) ~[spring-messaging-6.2.10.jar:6.2.10]
+	at org.springframework.messaging.core.GenericMessagingTemplate.doSend(GenericMessagingTemplate.java:47) ~[spring-messaging-6.2.10.jar:6.2.10]
+	at org.springframework.messaging.core.AbstractMessageSendingTemplate.send(AbstractMessageSendingTemplate.java:109) ~[spring-messaging-6.2.10.jar:6.2.10]
+	at org.springframework.integration.handler.AbstractMessageProducingHandler.sendOutput(AbstractMessageProducingHandler.java:531) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageProducingHandler.doProduceOutput(AbstractMessageProducingHandler.java:358) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageProducingHandler.produceOutput(AbstractMessageProducingHandler.java:290) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageProducingHandler.sendOutputs(AbstractMessageProducingHandler.java:254) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractReplyProducingMessageHandler.handleMessageInternal(AbstractReplyProducingMessageHandler.java:152) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageHandler.doHandleMessage(AbstractMessageHandler.java:105) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageHandler.handleMessage(AbstractMessageHandler.java:73) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageHandler.onNext(AbstractMessageHandler.java:131) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.handler.AbstractMessageHandler.onNext(AbstractMessageHandler.java:42) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.endpoint.ReactiveStreamsConsumer$SubscriberDecorator.hookOnNext(ReactiveStreamsConsumer.java:322) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.endpoint.ReactiveStreamsConsumer$SubscriberDecorator.hookOnNext(ReactiveStreamsConsumer.java:280) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at reactor.core.publisher.BaseSubscriber.onNext(BaseSubscriber.java:160) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxRefCount$RefCountInner.onNext(FluxRefCount.java:242) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPublish$PublishSubscriber.drain(FluxPublish.java:571) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPublish$PublishSubscriber.onNext(FluxPublish.java:310) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.SinkManyEmitterProcessor.drain(SinkManyEmitterProcessor.java:476) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.SinkManyEmitterProcessor.tryEmitNext(SinkManyEmitterProcessor.java:273) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.SinkManySerialized.tryEmitNext(SinkManySerialized.java:100) ~[reactor-core-3.7.9.jar:3.7.9]
+	at org.springframework.integration.channel.FluxMessageChannel.tryEmitMessage(FluxMessageChannel.java:100) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.FluxMessageChannel.doSend(FluxMessageChannel.java:80) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.AbstractMessageChannel.sendInternal(AbstractMessageChannel.java:436) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.AbstractMessageChannel.send(AbstractMessageChannel.java:343) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.AbstractMessageChannel.send(AbstractMessageChannel.java:312) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.FluxMessageChannel.sendReactiveMessage(FluxMessageChannel.java:198) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at org.springframework.integration.channel.FluxMessageChannel.lambda$doSubscribeTo$4(FluxMessageChannel.java:166) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at reactor.core.publisher.FluxHandleFuseable$HandleFuseableSubscriber.onNext(FluxHandleFuseable.java:179) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.Operators$ScalarSubscription.request(Operators.java:2570) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxHandleFuseable$HandleFuseableSubscriber.request(FluxHandleFuseable.java:260) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxContextWrite$ContextWriteSubscriber.request(FluxContextWrite.java:136) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxFlatMap$FlatMapInner.onSubscribe(FluxFlatMap.java:968) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxContextWrite$ContextWriteSubscriber.onSubscribe(FluxContextWrite.java:101) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxHandleFuseable$HandleFuseableSubscriber.onSubscribe(FluxHandleFuseable.java:164) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.MonoJust.subscribe(MonoJust.java:55) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4576) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.onNext(FluxFlatMap.java:430) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxDelaySubscription$DelaySubscriptionMainSubscriber.onNext(FluxDelaySubscription.java:189) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onNext(FluxPeekFuseable.java:210) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onNext(FluxPeekFuseable.java:210) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxContextWrite$ContextWriteSubscriber.onNext(FluxContextWrite.java:107) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.SerializedSubscriber.onNext(SerializedSubscriber.java:99) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxRetryWhen$RetryWhenMainSubscriber.onNext(FluxRetryWhen.java:178) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxRepeatPredicate$RepeatPredicateSubscriber.onNext(FluxRepeatPredicate.java:86) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.MonoNext$NextSubscriber.onNext(MonoNext.java:82) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.SerializedSubscriber.onNext(SerializedSubscriber.java:99) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.FluxRepeatWhen$RepeatWhenMainSubscriber.onNext(FluxRepeatWhen.java:143) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.MonoSubscribeOn$SubscribeOnSubscriber.onNext(MonoSubscribeOn.java:146) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.MonoPeekTerminal$MonoTerminalPeekSubscriber.onNext(MonoPeekTerminal.java:180) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.MonoPeekTerminal$MonoTerminalPeekSubscriber.onNext(MonoPeekTerminal.java:180) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.MonoCreate$DefaultMonoSink.success(MonoCreate.java:176) ~[reactor-core-3.7.9.jar:3.7.9]
+	at org.springframework.integration.util.IntegrationReactiveUtils.lambda$messageSourceToFlux$0(IntegrationReactiveUtils.java:127) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at reactor.core.publisher.MonoCreate$DefaultMonoSink.onRequest(MonoCreate.java:225) ~[reactor-core-3.7.9.jar:3.7.9]
+	at org.springframework.integration.util.IntegrationReactiveUtils.lambda$messageSourceToFlux$1(IntegrationReactiveUtils.java:127) ~[spring-integration-core-6.5.1.jar:6.5.1]
+	at reactor.core.publisher.MonoCreate.subscribe(MonoCreate.java:61) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4576) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.publisher.MonoSubscribeOn$SubscribeOnSubscriber.run(MonoSubscribeOn.java:126) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.scheduler.WorkerTask.call(WorkerTask.java:84) ~[reactor-core-3.7.9.jar:3.7.9]
+	at reactor.core.scheduler.WorkerTask.call(WorkerTask.java:37) ~[reactor-core-3.7.9.jar:3.7.9]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+Caused by: java.io.IOException: Request was interrupted: null
+	at org.springframework.http.client.JdkClientHttpRequest.executeInternal(JdkClientHttpRequest.java:120) ~[spring-web-6.2.10.jar:6.2.10]
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:71) ~[spring-web-6.2.10.jar:6.2.10]
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:81) ~[spring-web-6.2.10.jar:6.2.10]
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:583) ~[spring-web-6.2.10.jar:6.2.10]
+	... 135 common frames omitted
+Caused by: java.lang.InterruptedException: null
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:386) ~[na:na]
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2073) ~[na:na]
+	at org.springframework.http.client.JdkClientHttpRequest.executeInternal(JdkClientHttpRequest.java:113) ~[spring-web-6.2.10.jar:6.2.10]
+	... 138 common frames omitted
+
+Terminate batch job (Y/N)? ^C
