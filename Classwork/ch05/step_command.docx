@@ -1,0 +1,367 @@
+SPRING AI – CHAPTER 5 FIELD GUIDE PowerShell 5.1 command reference
+Environment-specific notes for this machine
+
+IMPORTANT - Run commands in Windows PowerShell 5.1. - Use Java 25 in
+each new PowerShell window: $env:JAVA_HOME = “C:Files”
+$env:Path = "$env:JAVA_HOME;$env:Path” - The applications use port 8081
+on this machine, not the book’s 8080. - Qdrant is already running from
+Chapter 4: REST 6333, gRPC 6334. - Step 3 PostgreSQL is mapped to host
+port 5433 on this machine, not 5432. - Leave the application window open
+while sending requests from a second PowerShell window. - Press Ctrl+C
+in the application window to stop Spring Boot.
+
+Project root: C:College Repositories_AI - Code College
+
+============================================================ STEP 1 – A
+FOLLOW-UP THAT WORKS (_1)
+============================================================
+
+PURPOSE Demonstrates MessageChatMemoryAdvisor keeping earlier messages
+in the same conversation.
+
+WINDOW 1 – start the application
+
+    $env:JAVA_HOME = "C:\Program Files\Java\jdk-25"
+    $env:Path = "$env:JAVA_HOME\bin;$env:Path"
+    Set-Location "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch05\board-game-buddy_1"
+    .\gradlew.bat bootRun
+
+WINDOW 2 – send the first question
+
+    Set-Location "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch05\board-game-buddy_1"
+
+    curl.exe -s -X POST http://localhost:8081/ask `
+      -H "Content-Type: application/json" `
+      -H "X_AI_CONVERSATION_ID: conversation_1" `
+      --data "@q-ff.json"
+
+WINDOW 2 – send the follow-up using the SAME conversation ID
+
+    curl.exe -s -X POST http://localhost:8081/ask `
+      -H "Content-Type: application/json" `
+      -H "X_AI_CONVERSATION_ID: conversation_1" `
+      --data "@q-ff2.json"
+
+EXPECTED RESULT The second question can refer back to the first question
+because both requests use conversation_1.
+
+OPTIONAL – inspect the JSON request files
+
+    Get-Content .\q-ff.json
+    Get-Content .\q-ff2.json
+
+STOP THE APP In WINDOW 1, press Ctrl+C.
+
+============================================================ STEP 2 –
+SEPARATE, THEN FORGOTTEN (_1)
+============================================================
+
+PURPOSE Demonstrates that different conversation IDs have separate
+histories and that the default in-memory history is lost when the
+application restarts.
+
+WINDOW 1 – start the application (if it is not already running)
+
+    $env:JAVA_HOME = "C:\Program Files\Java\jdk-25"
+    $env:Path = "$env:JAVA_HOME\bin;$env:Path"
+    Set-Location "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch05\board-game-buddy_1"
+    .\gradlew.bat bootRun
+
+WINDOW 2 – send the question with a DIFFERENT conversation ID
+
+    Set-Location "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch05\board-game-buddy_1"
+
+    curl.exe -s -X POST http://localhost:8081/ask `
+      -H "Content-Type: application/json" `
+      -H "X_AI_CONVERSATION_ID: conversation_2" `
+      --data "@q-remove.json"
+
+RESTART THE APP 1. In WINDOW 1, press Ctrl+C. 2. Start it again:
+
+    .\gradlew.bat bootRun
+
+WINDOW 2 – ask the follow-up again with conversation_1
+
+    curl.exe -s -X POST http://localhost:8081/ask `
+      -H "Content-Type: application/json" `
+      -H "X_AI_CONVERSATION_ID: conversation_1" `
+      --data "@q-ff2.json"
+
+EXPECTED RESULT The in-memory conversation history has been cleared by
+the restart. The app no longer remembers the first question.
+
+STOP THE APP In WINDOW 1, press Ctrl+C.
+
+NOTE ABOUT HEADERS The field guide uses X_AI_CONVERSATION_ID. Some
+proxies (including nginx by default) may drop headers containing
+underscores. A production application should consider a hyphenated
+header such as X-AI-Conversation-Id.
+
+============================================================ STEP 3 –
+MEMORY THAT SURVIVES (_jdbc)
+============================================================
+
+PURPOSE Demonstrates persistent chat memory using
+JdbcChatMemoryRepository and PostgreSQL.
+
+IMPORTANT MACHINE-SPECIFIC DIFFERENCE The PostgreSQL container maps host
+port 5433 to container port 5432. Use 127.0.0.1:5433 and sslmode=disable
+as shown below.
+
+WINDOW 1 – start ONLY PostgreSQL
+
+    Set-Location "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch05\board-game-buddy_jdbc"
+    docker compose up -d postgres
+    docker compose exec postgres pg_isready -U myuser -d mydatabase
+
+Wait until the result says: accepting connections
+
+WINDOW 1 – set the datasource variables and start the app
+
+    $env:JAVA_HOME = "C:\Program Files\Java\jdk-25"
+    $env:Path = "$env:JAVA_HOME\bin;$env:Path"
+    $env:SPRING_DATASOURCE_URL = "jdbc:postgresql://127.0.0.1:5433/mydatabase?sslmode=disable"
+    $env:SPRING_DATASOURCE_USERNAME = "myuser"
+    $env:SPRING_DATASOURCE_PASSWORD = "secret"
+    .\gradlew.bat bootRun
+
+WINDOW 2 – go to the JDBC project
+
+    Set-Location "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch05\board-game-buddy_jdbc"
+
+WINDOW 2 – send the first question
+
+    curl.exe -s -X POST http://localhost:8081/ask `
+      -H "Content-Type: application/json" `
+      -H "X_AI_CONVERSATION_ID: conversation_1" `
+      --data "@q-ff.json"
+
+WINDOW 2 – send the follow-up
+
+    curl.exe -s -X POST http://localhost:8081/ask `
+      -H "Content-Type: application/json" `
+      -H "X_AI_CONVERSATION_ID: conversation_1" `
+      --data "@q-ff2.json"
+
+RESTART THE APP 1. In WINDOW 1, press Ctrl+C. 2. Start it again:
+
+    .\gradlew.bat bootRun
+
+WINDOW 2 – repeat the follow-up with the SAME ID
+
+    curl.exe -s -X POST http://localhost:8081/ask `
+      -H "Content-Type: application/json" `
+      -H "X_AI_CONVERSATION_ID: conversation_1" `
+      --data "@q-ff2.json"
+
+EXPECTED RESULT The app can still retrieve the earlier conversation
+after its restart because the history is stored in PostgreSQL.
+
+WINDOW 2 – inspect the stored rows
+
+    docker compose exec postgres psql -U myuser -d mydatabase -c "select conversation_id, type, left(content, 60) from spring_ai_chat_memory order by timestamp;"
+
+STOP THE APP AND POSTGRESQL In WINDOW 1, press Ctrl+C.
+
+Then run from the JDBC project directory:
+
+    docker compose stop postgres
+
+This stops PostgreSQL but keeps its data.
+
+To remove the container instead (data in its container/volume may be
+affected), the field guide’s command is:
+
+    docker compose rm -sf postgres
+
+Clear datasource variables from the current PowerShell window when
+finished:
+
+    Remove-Item Env:SPRING_DATASOURCE_URL -ErrorAction SilentlyContinue
+    Remove-Item Env:SPRING_DATASOURCE_USERNAME -ErrorAction SilentlyContinue
+    Remove-Item Env:SPRING_DATASOURCE_PASSWORD -ErrorAction SilentlyContinue
+
+============================================================ STEP 4 –
+MEMORY IN THE VECTOR STORE (_3)
+============================================================
+
+PURPOSE Demonstrates VectorStoreChatMemoryAdvisor storing conversation
+messages as vector records in Qdrant.
+
+MACHINE-SPECIFIC NOTES - Reuse the existing Qdrant container. Do NOT
+start another Qdrant container. - Qdrant REST endpoint:
+http://localhost:6333 - Qdrant gRPC port: 6334 - App endpoint:
+http://localhost:8081/ask - This project uses Ollama and the existing
+models configured in application.properties.
+
+WINDOW 1 – start the application
+
+    $env:JAVA_HOME = "C:\Program Files\Java\jdk-25"
+    $env:Path = "$env:JAVA_HOME\bin;$env:Path"
+    Set-Location "C:\Users\Admin\Documents\Code College Repositories\Spring_AI - Code College\Classwork\ch05\board-game-buddy_3"
+    .\gradlew.bat bootRun
+
+Wait for: Started BoardGameBuddyApplication
+
+WINDOW 2 – check application health
+
+    Invoke-RestMethod -Uri "http://localhost:8081/actuator/health" -Method Get
+
+WINDOW 2 – check Qdrant collections
+
+    Invoke-RestMethod -Uri "http://localhost:6333/collections" -Method Get
+
+CHECK THE POINT COUNT BEFORE TESTING
+
+    $CountBody = @{
+        exact = $true
+    } | ConvertTo-Json
+
+    Invoke-RestMethod `
+      -Uri "http://localhost:6333/collections/board-game-buddy/points/count" `
+      -Method Post `
+      -ContentType "application/json" `
+      -Body $CountBody |
+      ConvertTo-Json -Depth 5
+
+SEND THE FIRST QUESTION
+
+    $Headers = @{
+        "X_AI_CONVERSATION_ID" = "chapter5-step4-test-001"
+    }
+
+    $Body = @{
+        gameTitle = "Burger Battle"
+        question  = "What is the Burger Force Field card?"
+    } | ConvertTo-Json
+
+    Invoke-RestMethod `
+      -Uri "http://localhost:8081/ask" `
+      -Method Post `
+      -Headers $Headers `
+      -ContentType "application/json" `
+      -Body $Body
+
+SEND THE FOLLOW-UP WITH THE SAME CONVERSATION ID
+
+    $Body = @{
+        gameTitle = "Burger Battle"
+        question  = "What was the name of the card I asked you about?"
+    } | ConvertTo-Json
+
+    Invoke-RestMethod `
+      -Uri "http://localhost:8081/ask" `
+      -Method Post `
+      -Headers $Headers `
+      -ContentType "application/json" `
+      -Body $Body
+
+CHECK THE POINT COUNT AGAIN
+
+    Invoke-RestMethod `
+      -Uri "http://localhost:6333/collections/board-game-buddy/points/count" `
+      -Method Post `
+      -ContentType "application/json" `
+      -Body $CountBody |
+      ConvertTo-Json -Depth 5
+
+EXPECTED RESULT Two exchanges should add four points: one USER and one
+ASSISTANT point per exchange.
+
+INSPECT THE STORED MESSAGES
+
+    $ScrollBody = @{
+        limit        = 20
+        with_payload = $true
+        with_vector  = $false
+    } | ConvertTo-Json
+
+    Invoke-RestMethod `
+      -Uri "http://localhost:6333/collections/board-game-buddy/points/scroll" `
+      -Method Post `
+      -ContentType "application/json" `
+      -Body $ScrollBody |
+      ConvertTo-Json -Depth 10
+
+LOOK FOR THESE PAYLOAD FIELDS - conversationId: identifies the
+conversation. - messageType: USER or ASSISTANT. - doc_content: the
+stored message text.
+
+TEST CONVERSATION ISOLATION Use a new ID. It should not recall the card
+from chapter5-step4-test-001.
+
+    $Headers = @{
+        "X_AI_CONVERSATION_ID" = "chapter5-step4-test-003"
+    }
+
+    $Body = @{
+        gameTitle = "Burger Battle"
+        question  = "What was the name of the card I asked you about?"
+    } | ConvertTo-Json
+
+    Invoke-RestMethod `
+      -Uri "http://localhost:8081/ask" `
+      -Method Post `
+      -Headers $Headers `
+      -ContentType "application/json" `
+      -Body $Body
+
+EXPECTED RESULT The new conversation should not retrieve the Burger
+Force Field question from conversation 001.
+
+VERIFY THE NEW CONVERSATION IN QDRANT
+
+    $ScrollBody = @{
+        limit        = 20
+        with_payload = $true
+        with_vector  = $false
+    } | ConvertTo-Json
+
+    Invoke-RestMethod `
+      -Uri "http://localhost:6333/collections/board-game-buddy/points/scroll" `
+      -Method Post `
+      -ContentType "application/json" `
+      -Body $ScrollBody |
+      ConvertTo-Json -Depth 10
+
+STEP 4 PROMPT TEMPLATE The following prompt was added to: src.st
+
+    You are a helpful assistant, answering questions about the tabletop
+    game named {gameTitle}.
+
+    Always respond with a valid JSON object containing these two fields:
+    - "answer": your answer as a string.
+    - "gameTitle": the name of the tabletop game as a string.
+
+    Do not include any text outside the JSON object.
+
+To write it from PowerShell:
+
+    @'
+    You are a helpful assistant, answering questions about the tabletop
+    game named {gameTitle}.
+
+    Always respond with a valid JSON object containing these two fields:
+    - "answer": your answer as a string.
+    - "gameTitle": the name of the tabletop game as a string.
+
+    Do not include any text outside the JSON object.
+    '@ | Set-Content .\src\main\resources\promptTemplates\systemPromptTemplate.st
+
+NOTE The JSON instruction was added because Gemma sometimes returned
+plain text when the service expected an Answer object. The updated
+prompt improved the successful structured response in the isolation
+test.
+
+STOP THE APP In WINDOW 1, press Ctrl+C.
+
+============================================================ END OF
+CHAPTER 5 STEPS 1–4 COMMANDS
+============================================================
+
+QUICK REMINDERS - Step 1 and Step 2: in-memory chat memory; restart
+clears it. - Step 3: PostgreSQL-backed JDBC chat memory; restart does
+not clear it. - Step 4: Qdrant vector-based chat memory; messages are
+stored as vectors with conversation metadata. - Use the same
+conversation ID for follow-ups within one conversation. - Use a
+different conversation ID to start a separate conversation.
