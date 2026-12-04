@@ -1,0 +1,3 @@
+spring.application.name=simple-functions
+spring.ai.ollama.base-url=http://localhost:11434
+spring.ai.ollama.chat.options.model=gemma:2b
