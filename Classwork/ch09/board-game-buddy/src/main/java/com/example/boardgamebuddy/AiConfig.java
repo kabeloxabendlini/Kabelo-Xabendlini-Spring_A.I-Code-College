@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.VectorStoreChatMemoryAdvisor;
+import org.springframework.ai.image.ImageModel;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,6 +19,13 @@ import java.util.function.Function;
 public class AiConfig {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AiConfig.class);
+
+  @Bean
+  ImageModel imageModel() {
+    return request -> {
+      throw new UnsupportedOperationException("Image generation is disabled when using Ollama.");
+    };
+  }
 
   @Bean
   ChatClient chatClient(ChatClient.Builder chatClientBuilder, VectorStore vectorStore) {
