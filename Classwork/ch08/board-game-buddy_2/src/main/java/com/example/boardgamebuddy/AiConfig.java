@@ -9,13 +9,18 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
-import org.springframework.ai.chat.client.advisor.vectorstore.VectorStoreChatMemoryAdvisor;
+import org.springframework.ai.ollama.OllamaEmbeddingModel;
+import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.reader.TextReader;
+import org.springframework.ai.transformer.splitter.TokenTextSplitter;
+import org.springframework.ai.vectorstore.SimpleVectorStore;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Description;
+import org.springframework.core.io.Resource;
 
-import java.util.Optional;
 import java.util.function.Function;
 
 @Configuration
@@ -24,12 +29,22 @@ public class AiConfig {
   private static final Logger LOGGER = LoggerFactory.getLogger(AiConfig.class);
 
   @Bean
-  ChatClient chatClient(ChatClient.Builder chatClientBuilder, VectorStore vectorStore) {
-    return chatClientBuilder
-        .defaultAdvisors(
-            QuestionAnswerAdvisor.builder(vectorStore).build(),
-            VectorStoreChatMemoryAdvisor.builder(vectorStore).build())
-        .defaultToolNames("gameComplexityFunction")
+  VectorStore vectorStore(
+      OllamaEmbeddingModel embeddingModel,
+      @Value("classpath:/gameRules/burger_battle.txt") Resource burgerBattleRules) {
+    SimpleVectorStore vectorStore = SimpleVectorStore.builder(embeddingModel).build();
+    TextReader reader = new TextReader(burgerBattleRules);
+    reader.getCustomMetadata().put("gameTitle", "burger_battle");
+    var documents = new TokenTextSplitter().apply(reader.get());
+    vectorStore.add(documents);
+    LOGGER.info("Loaded {} rule chunks for Burger Battle into SimpleVectorStore", documents.size());
+    return vectorStore;
+  }
+
+  @Bean
+  ChatClient chatClient(OpenAiChatModel chatModel, VectorStore vectorStore) {
+    return ChatClient.builder(chatModel)
+        .defaultAdvisors(QuestionAnswerAdvisor.builder(vectorStore).build())
         .build();
   }
 
