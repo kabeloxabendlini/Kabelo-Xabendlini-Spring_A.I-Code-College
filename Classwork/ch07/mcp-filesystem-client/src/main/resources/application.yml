@@ -1,4 +1,4 @@
-﻿server:
+server:
   port: 8081
 
 spring:
@@ -10,20 +10,20 @@ spring:
       base-url: http://localhost:11434
       chat:
         options:
-          model: "qwen2.5:3b"
+          model: "qwen2.5:1.5b"
+          num-ctx: 4096
+          temperature: 0.1
 
     mcp:
       client:
+        request-timeout: 120s
         stdio:
           connections:
             filesystem:
-              command: 'cmd.exe'
+              command: 'C:/nvm4w/nodejs/node.exe'
               args:
-                - '/c'
-                - 'npx'
-                - '-y'
-                - '@modelcontextprotocol/server-filesystem'
-                - 'C:\mcp-playground'
+                - 'C:/nvm4w/nodejs/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js'
+                - 'C:/mcp-playground'
 
         toolcallback:
           enabled: true

@@ -1,21 +1,30 @@
-
+server:
+  port: 8081
 
 spring:
   application:
     name: mcp-client
-
   ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: "qwen2.5:3b"
+          temperature: 0.1
     mcp:
       client:
+        request-timeout: 120s
         stdio:
           connections:
             boardgamedb:
-              command: ${JAVA_HOME}/bin/java
+              command: 'C:/Program Files/Java/jdk-25/bin/java.exe'
               args:
-              - '-jar'
-              - '${MCP_SERVER_PATH}/build/libs/mcp-server-0.0.1-SNAPSHOT.jar'
+                - '-jar'
+                - 'C:/mcp-playground/mcp-server.jar'
               env:
-                SPRING_DOCKER_COMPOSE_FILE: "${MCP_SERVER_PATH}/compose.yaml"
-
+                SPRING_DOCKER_COMPOSE_ENABLED: 'false'
+                SPRING_DATASOURCE_URL: 'jdbc:postgresql://localhost:5433/boardgamedb'
+                SPRING_DATASOURCE_USERNAME: 'myuser'
+                SPRING_DATASOURCE_PASSWORD: 'secret'
         toolcallback:
           enabled: true

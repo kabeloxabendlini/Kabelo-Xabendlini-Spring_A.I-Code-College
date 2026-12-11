@@ -12,22 +12,23 @@ public class McpAskController {
     private final ChatClient chatClient;
 
     public McpAskController(ChatClient.Builder chatClientBuilder,
-                            ToolCallbackProvider tools) { 
+                            ToolCallbackProvider tools) {
         this.chatClient = chatClientBuilder
-                .defaultToolCallbacks(tools)  
+                .defaultSystem("You are a file assistant. Always use the available filesystem tools for C:/mcp-playground before answering.")
+                .defaultToolCallbacks(tools)
                 .build();
     }
 
     @PostMapping("/ask")
     public Answer ask(@RequestBody Question question) {
-        return chatClient.prompt()
+        String response = chatClient.prompt()
                 .user(question.question())
                 .call()
-                .entity(Answer.class);
+                .content();
+        return new Answer(response);
     }
 
     public record Question(String question) { }
 
     public record Answer(String answer) { }
-
 }

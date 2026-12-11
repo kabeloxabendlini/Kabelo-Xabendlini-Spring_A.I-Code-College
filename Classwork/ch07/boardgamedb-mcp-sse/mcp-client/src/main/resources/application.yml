@@ -1,16 +1,21 @@
-
+server:
+  port: 8081
 
 spring:
   application:
     name: mcp-client
-
   ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: "qwen2.5:1.5b"
+          temperature: 0.1
     mcp:
       client:
         sse:
           connections:
             boardgamedb:
               url: http://localhost:3001
-
         toolcallback:
           enabled: true
