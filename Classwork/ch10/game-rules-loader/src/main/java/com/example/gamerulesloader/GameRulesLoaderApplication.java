@@ -43,7 +43,6 @@ public class GameRulesLoaderApplication {
     };
   }
 
-  
   @Bean
   Function<Flux<Message<byte[]>>, Flux<Document>> documentReader() {
     return resourceFlux -> resourceFlux
@@ -69,7 +68,6 @@ public class GameRulesLoaderApplication {
         .substring(0, fileName.toString().lastIndexOf('.'));
     return baseFilename.endsWith("-premium");
   }
-  
 
   @Bean
   Function<Flux<Document>, Flux<List<Document>>> splitter() {
@@ -93,14 +91,16 @@ public class GameRulesLoaderApplication {
           if (!documents.isEmpty()) {
             var firstDocument = documents.getFirst(); 
 
-            var gameTitle = chatClient.prompt()
-                .user(userSpec -> userSpec
-                    .text(nameOfTheGameTemplateResource)
-                    .param("document", firstDocument.getText())) 
+            var rawTitle = chatClient.prompt()
+                .user("What is the exact title of the board game in these rules? Reply with ONLY the title and nothing else (or UNKNOWN if none):\n\n"
+                    + firstDocument.getText())
                 .call()
-                .entity(GameTitle.class);
+                .content();
 
-            if (Objects.requireNonNull(gameTitle).title().equals("UNKNOWN")) {
+            var cleanTitle = rawTitle == null ? "UNKNOWN" : rawTitle.trim().replaceAll("^\"|\"$", "");
+            var gameTitle = new GameTitle(cleanTitle);
+
+            if (gameTitle.title().equalsIgnoreCase("UNKNOWN") || gameTitle.title().isBlank()) {
               LOGGER.warn("Unable to determine the name of a game; " +
                   "not adding to vector store.");
               documents = Collections.emptyList();
@@ -124,9 +124,10 @@ public class GameRulesLoaderApplication {
         var docCount = documents.size();
         LOGGER.info("Writing {} documents to vector store.", docCount);
 
-        vectorStore.accept(documents);
-
-        LOGGER.info("{} documents have been written to vector store.", docCount);
+        if (!documents.isEmpty()) {
+          vectorStore.accept(documents);
+          LOGGER.info("{} documents have been written to vector store.", docCount);
+        }
       })
       .subscribe();
   }

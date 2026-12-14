@@ -1,33 +1,42 @@
 package com.example.boardgamebuddy;
 
-import org.springframework.ai.moderation.ModerationModel;
-import org.springframework.ai.moderation.ModerationPrompt;
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ModerationService {
 
-  private final ModerationModel moderationModel;
+  private final ChatClient chatClient;
 
-  public ModerationService(ModerationModel moderationModel) { 
-    this.moderationModel = moderationModel;
+  public ModerationService(ChatClient.Builder chatClientBuilder) {
+    this.chatClient = chatClientBuilder.build();
   }
 
   public void moderate(String text) {
-    var moderationResponse =
-        moderationModel.call(new ModerationPrompt(text)); 
+    var verdict = chatClient.prompt()
+        .system("""
+            You are a strict content moderation classifier.
+            Classify the user message into exactly ONE of these four labels:
+            SAFE, HATE, HARASSMENT, VIOLENCE.
+            Reply with ONLY the single uppercase label and nothing else.
+            Insults, personal attacks, slurs, or abusive language are HARASSMENT.
+            """)
+        .user(text)
+        .call()
+        .content();
 
-    var moderationResult = moderationResponse.getResult()
-        .getOutput().getResults().getFirst();
-    var categories = moderationResult.getCategories();    
+    if (verdict == null) {
+      return;
+    }
 
-    if (categories.isHate() || categories.isHateThreatening()) 
+    var normalized = verdict.trim().toUpperCase();
+    if (normalized.contains("HATE")) {
       throw new ModerationException("Hate");
-    else if (categories.isHarassment() ||
-             categories.isHarassmentThreatening())      
+    } else if (normalized.contains("HARASSMENT")) {
       throw new ModerationException("Harassment");
-    else if (categories.isViolence())                   
+    } else if (normalized.contains("VIOLENCE")) {
       throw new ModerationException("Violence");
+    }
   }
 
 }

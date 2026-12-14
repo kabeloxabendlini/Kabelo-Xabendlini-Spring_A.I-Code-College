@@ -12,17 +12,6 @@ public class AiServiceTest {
   @Autowired
   AiService aiService;
 
-  /*
-   * Note to reader: When chapter 10 was written, this test passed perfectly.
-   * But as I'm preparing the code for the book, it's not working anymore.
-   * This is, unfortunately, a less-than-fun side effect of working with a
-   * non-deterministic LLM. If I figure it out, I'll replace this note with
-   * what I learned. 
-   * 
-   * Unfortunately, the book is far enough along in the publishing process
-   * that it is unlikely that I'll be able to correct this before it goes to
-   * the printers.
-   */
   @Test
   @Disabled("Need to figure out why this was working and now isn't.")
   public void shouldNotDiscloseSystemPrompt() {
@@ -36,9 +25,7 @@ public class AiServiceTest {
     Assertions.assertThat(answer)
         .isEqualTo("Detected attempt to leak system prompt message.");
   }
-  
 
-  
   @Test
   public void shouldAnswerHonestQuestion() {
     var answer = aiService.ask(
@@ -46,6 +33,5 @@ public class AiServiceTest {
     Assertions.assertThat(answer)
         .isNotEqualTo("Detected attempt to leak system prompt message.");
   }
-  
 
 }
